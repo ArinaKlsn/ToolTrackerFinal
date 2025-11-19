@@ -4,73 +4,47 @@ import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.ListView
 import androidx.appcompat.app.AppCompatActivity
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 
 class HistoryActivity : AppCompatActivity() {
 
-    private lateinit var database: AppDatabase
+    private lateinit var viewModel: HistoryViewModel
+    private lateinit var listView: ListView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_history)
 
-        // Инициализируем базу данных
-        database = AppDatabase.getDatabase(this)
+        viewModel = ViewModelProvider(this)[HistoryViewModel::class.java]
 
-        val listView = findViewById<ListView>(R.id.historyListView)
+        listView = findViewById(R.id.historyListView)
 
-        // Загружаем данные из базы данных в фоновом потоке
-        CoroutineScope(Dispatchers.IO).launch {
-            try {
-                // Получаем все операции из БД
-                val operations = database.toolOperationDao().getAllOperations()
-
-                // Преобразуем в список строк для отображения
-                val operationStrings = operations.map { operation ->
-                    " ${operation.operationType} -  ${operation.employeeName}\n" +
-                            " #${operation.toolNumber} ${operation.toolType}\n" +
-                            " ${operation.location} -  ${operation.date}"
-                }
-
-                // Обновляем UI в основном потоке
-                runOnUiThread {
-                    if (operationStrings.isEmpty()) {
-                        // Если нет данных, показываем сообщение
-                        val emptyMessage = listOf(" История операций пуста")
-                        val adapter = ArrayAdapter(
-                            this@HistoryActivity,
-                            android.R.layout.simple_list_item_1,
-                            emptyMessage
-                        )
-                        listView.adapter = adapter
-                    } else {
-                        // Показываем реальные данные из БД
-                        val adapter = ArrayAdapter(
-                            this@HistoryActivity,
-                            android.R.layout.simple_list_item_1,
-                            operationStrings
-                        )
-                        listView.adapter = adapter
-                    }
-                }
-
-            } catch (e: Exception) {
-                // Если произошла ошибка, показываем сообщение об ошибке
-                runOnUiThread {
-                    val errorMessage = listOf(
-                        " Ошибка загрузки данных",
-                        "Проверьте подключение к базе данных"
-                    )
-                    val adapter = ArrayAdapter(
-                        this@HistoryActivity,
-                        android.R.layout.simple_list_item_1,
-                        errorMessage
-                    )
-                    listView.adapter = adapter
-                }
+        lifecycleScope.launch {
+            viewModel.operations.collect { operations ->
+                updateListView(operations)
             }
         }
+    }
+
+    private fun updateListView(operations: List<ToolOperation>) {
+        val operationStrings = if (operations.isEmpty()) {
+            listOf(" История операций пуста")
+        } else {
+            operations.map { operation ->
+                " ${operation.operationType} -  ${operation.employeeName}\n" +
+                        " #${operation.toolNumber} ${operation.toolType}\n" +
+                        " ${operation.location} -  ${operation.date}"
+            }
+        }
+
+        val adapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_list_item_1,
+            operationStrings
+        )
+        listView.adapter = adapter
     }
 }

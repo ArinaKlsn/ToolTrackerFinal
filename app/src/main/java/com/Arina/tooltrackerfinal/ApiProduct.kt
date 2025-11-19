@@ -8,7 +8,3 @@ data class ApiProduct(
     val category: String,
     val image: String
 )
-
-data class ApiResponse(
-    val products: List<ApiProduct>
-)
