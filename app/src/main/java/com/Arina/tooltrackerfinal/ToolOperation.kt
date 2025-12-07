@@ -12,5 +12,6 @@ data class ToolOperation(
     val toolNumber: String,
     val toolType: String,
     val location: String,
+    val locationType: String,
     val date: String
 )

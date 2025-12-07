@@ -9,7 +9,6 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Заголовок -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -19,7 +18,6 @@
             android:gravity="center"
             android:layout_marginBottom="24dp" />
 
-        <!-- Переключатель выдача/возврат -->
         <RadioGroup
             android:id="@+id/operationTypeGroup"
             android:layout_width="match_parent"
@@ -42,8 +40,6 @@
                 android:layout_marginLeft="32dp" />
 
         </RadioGroup>
-
-        <!-- ФИО сотрудника -->
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -56,8 +52,6 @@
                 android:hint="ФИО сотрудника" />
 
         </com.google.android.material.textfield.TextInputLayout>
-
-        <!-- Номер инструмента -->
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -72,7 +66,6 @@
 
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Тип инструмента -->
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -86,7 +79,21 @@
 
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Объект/Склад -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Тип места:"
+            android:textSize="16sp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp" />
+
+        <Spinner
+            android:id="@+id/locationTypeSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp" />
+
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -96,11 +103,11 @@
                 android:id="@+id/locationEditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Объект или склад" />
+                android:hint="Название места (адрес объекта, номер склада и т.д.)" />
 
         </com.google.android.material.textfield.TextInputLayout>
 
-        <!-- Кнопка выполнения -->
+
         <Button
             android:id="@+id/executeButton"
             android:layout_width="match_parent"

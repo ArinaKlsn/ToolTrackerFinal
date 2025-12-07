@@ -12,4 +12,7 @@ interface ToolOperationDao {
 
     @Query("SELECT * FROM tool_operations ORDER BY id DESC")
     fun getAllOperations(): Flow<List<ToolOperation>>
+
+    @Query("SELECT * FROM tool_operations ORDER BY id DESC")
+    suspend fun getAllOperationsOnce(): List<ToolOperation>
 }

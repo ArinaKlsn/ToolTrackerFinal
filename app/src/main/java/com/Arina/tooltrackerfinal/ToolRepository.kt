@@ -11,4 +11,8 @@ class ToolRepository(private val toolDao: ToolOperationDao) {
     fun getAllOperations(): Flow<List<ToolOperation>> {
         return toolDao.getAllOperations()
     }
+
+    suspend fun getAllOperationsOnce(): List<ToolOperation> {
+        return toolDao.getAllOperationsOnce()
+    }
 }
